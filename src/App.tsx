@@ -9,6 +9,7 @@ import { load } from './store'
 import { Instructions } from './ui'
 
 type Screen = 'home' | 'instr' | 'items'
+type Theme = 'light' | 'dark'
 type Problem = 'none' | 'needRater' | 'needCode' | 'badCode' | 'netError'
 
 const initialLang = (): Lang => {
@@ -30,6 +31,7 @@ const fromLink = (() => {
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(initialLang)
+  const [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'))
   const [rater, setRater] = useState(() => fromLink.rater || (localStorage.getItem('bystander:rater') ?? ''))
   const [code, setCode] = useState(() => fromLink.code || (localStorage.getItem('bystander:code') ?? ''))
   const [bundle, setBundle] = useState<Bundle | null>(null)
@@ -44,6 +46,12 @@ export default function App() {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
     document.title = t.appTitle
   }, [lang, t.appTitle])
+
+  const chooseTheme = (v: Theme) => {
+    document.documentElement.dataset.theme = v
+    localStorage.setItem('bystander:theme', v)
+    setTheme(v)
+  }
 
   const who = rater.trim()
   const choose = async (p: Part) => {
@@ -72,12 +80,21 @@ export default function App() {
           {t.appTitle}
           {screen !== 'home' && who && <span className="who"> · {who}</span>}
         </button>
-        <div className="lang" role="group" aria-label="Language">
-          {(['zh', 'en'] as const).map((l) => (
-            <button key={l} type="button" className={lang === l ? 'on' : ''} aria-pressed={lang === l} onClick={() => setLang(l)}>
-              {UI[l].langName}
-            </button>
-          ))}
+        <div className="switches">
+          <div className="lang" role="group" aria-label="Theme">
+            {(['light', 'dark'] as const).map((v) => (
+              <button key={v} type="button" className={theme === v ? 'on' : ''} aria-pressed={theme === v} onClick={() => chooseTheme(v)}>
+                {t.theme[v]}
+              </button>
+            ))}
+          </div>
+          <div className="lang" role="group" aria-label="Language">
+            {(['zh', 'en'] as const).map((l) => (
+              <button key={l} type="button" className={lang === l ? 'on' : ''} aria-pressed={lang === l} onClick={() => setLang(l)}>
+                {UI[l].langName}
+              </button>
+            ))}
+          </div>
         </div>
       </header>
 

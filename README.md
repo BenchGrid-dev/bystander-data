@@ -1,10 +1,11 @@
 # Bystander annotation
 
 A small web app for the human annotation of the Bystander study. Raters open a link, read the instructions,
-answer the items one at a time and download a results file. The interface is in Chinese and English; the items
-themselves are shown in their original English.
+answer the items one at a time and download a results file. The interface is in Chinese and English, with a light
+and a dark theme. In Chinese, the work objectives, problems and facts are shown in translation with the English
+original on demand; the AI-written texts that raters judge are always shown in their original English.
 
-本仓库是 Bystander 研究的人工标注网页。标注者打开链接、阅读说明、逐条作答，最后下载结果文件。界面可在中文和英文之间切换，条目内容保持英文原文。
+本仓库是 Bystander 研究的人工标注网页。标注者打开链接、阅读说明、逐条作答，最后下载结果文件。界面可在中文和英文之间切换，也可切换浅色和深色。中文界面下，工作目标、问题和事实显示中文译文，可展开英文原文对照；标注者要判断的 AI 文本始终是英文原文。
 
 ## What is in the repository
 

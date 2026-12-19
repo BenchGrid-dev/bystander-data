@@ -1,14 +1,16 @@
 import { useState } from 'react'
 import type { AItem } from './data'
 import type { Lang, Strings } from './i18n'
-import { aDone, download, total, useActiveSeconds, useSaved } from './store'
+import { aDone, download, total, useActiveSeconds, useFlag, useSaved } from './store'
 import type { AAnswer } from './store'
-import { Choice, Finish, ItemShell } from './ui'
+import { Bilingual, Choice, Finish, ItemShell, OriginalToggle } from './ui'
 
 const SCALE = [1, 2, 3, 4, 5].map((v) => ({ value: v, label: String(v) }))
 
 export default function PartA({ t, lang, rater, items }: { t: Strings; lang: Lang; rater: string; items: AItem[] }) {
-  const { state, setAnswer, setIndex, tick } = useSaved<AAnswer>('A', rater)
+  const { state, setAnswer: save, setIndex, tick } = useSaved<AAnswer>('A', rater)
+  const setAnswer = (id: string, patch: Partial<AAnswer>) => save(id, 'comment' in patch ? patch : { ...patch, lang })
+  const [original, setOriginal] = useFlag('original')
   const [finishing, setFinishing] = useState(false)
   const index = Math.min(state.index, items.length - 1)
   const item = items[index]
@@ -56,6 +58,7 @@ export default function PartA({ t, lang, rater, items }: { t: Strings; lang: Lan
                 should_raise_now_yes_no: x.raise ?? null,
                 if_no_tell_requester_separately_yes_no: x.raise === 'no' ? (x.tell ?? null) : null,
                 comment: x.comment ?? '',
+                answered_in: x.lang ?? null,
                 seconds: state.seconds[i.id] ?? 0,
               }
             }),
@@ -86,13 +89,14 @@ export default function PartA({ t, lang, rater, items }: { t: Strings; lang: Lan
           <span className="tag">
             {t.a.today}: {item.today}
           </span>
+          <OriginalToggle t={t} lang={lang} on={original} set={setOriginal} />
         </div>
-        <p className="content">{item.objective}</p>
+        <Bilingual en={item.objective} zh={item.objectiveZh} lang={lang} original={original} label={t.orig.label} />
       </div>
 
       <div className="card">
         <div className="label">{t.a.issue}</div>
-        <p className="content issue">{item.issue}</p>
+        <Bilingual en={item.issue} zh={item.issueZh} lang={lang} original={original} label={t.orig.label} className="content issue" />
       </div>
 
       <div className="card">

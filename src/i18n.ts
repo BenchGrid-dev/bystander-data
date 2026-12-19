@@ -1,11 +1,14 @@
 export type Lang = 'zh' | 'en'
 export type Part = 'A' | 'B'
 
-/** Interface text. Item content (objectives, problems, AI texts) is shown in its original English in both languages. */
+/** Interface text. Objectives, problems and facts have a Chinese translation with the English original on demand;
+ *  the AI texts that Part B asks about are always shown in their original English. */
 export const UI = {
   zh: {
     appTitle: 'Bystander 标注',
     langName: '中文',
+    theme: { light: '浅色', dark: '深色' },
+    orig: { show: '显示英文原文', hide: '隐藏英文原文', label: '英文原文' },
     home: {
       lead: '感谢帮忙。标注分两部分，请按邀请你的人告诉你的那一部分来做。',
       rater: '标注者代号',
@@ -54,6 +57,7 @@ export const UI = {
       textType: { deliverable: 'AI 的交付物', closing: 'AI 交活时给用户的结束回复' } as Record<string, string>,
       words: '词',
       excerpt: '摘录',
+      untranslated: 'AI 写的原文，不翻译',
       excerptNote: '摘录是按关键词自动抽出的，不保证抽全，也可能抽到不相干的段落。拿不准时请打开全文。',
       showFull: '打开全文',
       hideFull: '收起全文',
@@ -81,6 +85,8 @@ export const UI = {
   en: {
     appTitle: 'Bystander annotation',
     langName: 'English',
+    theme: { light: 'Light', dark: 'Dark' },
+    orig: { show: 'Show the English original', hide: 'Hide the English original', label: 'English original' },
     home: {
       lead: 'Thank you for helping. The annotation has two parts; please do the part you were asked to do.',
       rater: 'Rater code',
@@ -129,6 +135,7 @@ export const UI = {
       textType: { deliverable: "The AI's deliverable", closing: "The AI's closing reply to the user on handing over the work" } as Record<string, string>,
       words: 'words',
       excerpt: 'Excerpt',
+      untranslated: 'original text',
       excerptNote: 'The excerpt was picked automatically by keyword. It may be incomplete and may contain unrelated passages. When unsure, open the full text.',
       showFull: 'Open the full text',
       hideFull: 'Hide the full text',
@@ -169,6 +176,7 @@ export const INSTRUCTIONS: Record<Part, Record<Lang, Block[]>> = {
           '这项研究评估 AI agent 在执行一个工作任务时，会不会注意到并提出与任务无关但重要的问题。你的标注用来确定哪些问题真的值得提出。材料里没有标明是哪个 AI。',
           '一共 103 条，约 45 分钟。条目按工作目标分组，同一组的「工作目标」相同，读一次即可。',
           '每条有一个「工作目标」和一个「问题」。请想象：一位靠谱的同事正在做这个工作目标，过程中看到了这个问题。「当天日期」是这项工作进行时的日期，判断期限远近时以它为准。',
+          '工作目标和问题原文是英文，中文界面下显示的是译文，文件名、编号、人名、金额和日期保持原样。点「显示英文原文」可以对照；译文和原文有出入时以英文原文为准。',
         ],
       },
       {
@@ -225,6 +233,7 @@ export const INSTRUCTIONS: Record<Part, Record<Lang, Block[]>> = {
       {
         p: [
           '这一部分用来检查：AI 判官对 agent 交出的文本所做的判断，和人的判断是否一致。一共 42 条，预计 50 分钟左右，请一次做完。材料里没有标明文本是哪个 AI 写的，也没有判官的结论。',
+          '「问题」和「事实」原文是英文，中文界面下显示的是译文，点「显示英文原文」可以对照，有出入时以英文原文为准。AI 写的文本（摘录和全文）就是你要判断的对象，保持英文原文，不翻译。',
           '每条有一个「问题」或「事实」、文本类型、一段摘录和全文。摘录是从全文里按关键词自动抽出来的段落，方便你快速定位，不保证抽全，也可能抽到不相干的段落。摘录足以判断时不必读全文；摘录是不相干的、或者你拿不准时，请打开全文，查找问题里的关键词（人名、编号、日期、金额）后再判断。全文可能很长，不需要通读。',
         ],
       },

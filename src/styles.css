@@ -10,25 +10,24 @@
   --ok: #2f6b45;
   --warn: #9a4a12;
   --mark: #ffe58a;
-  color-scheme: light dark;
+  color-scheme: light;
   font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
   font-size: 16px;
   line-height: 1.55;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #16181c;
-    --surface: #1f2228;
-    --ink: #e8e9ec;
-    --muted: #a2a8b3;
-    --line: #353942;
-    --accent: #8ab0ea;
-    --accent-ink: #10141b;
-    --soft: #27303f;
-    --ok: #7fc79a;
-    --warn: #e8a468;
-    --mark: #6b5a12;
-  }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #16181c;
+  --surface: #1f2228;
+  --ink: #e8e9ec;
+  --muted: #a2a8b3;
+  --line: #353942;
+  --accent: #8ab0ea;
+  --accent-ink: #10141b;
+  --soft: #27303f;
+  --ok: #7fc79a;
+  --warn: #e8a468;
+  --mark: #6b5a12;
 }
 * {
   box-sizing: border-box;
@@ -45,10 +44,16 @@ body {
 }
 .top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
   padding: 14px 0;
+}
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .brand {
   border: 0;
@@ -159,6 +164,28 @@ button.link {
 }
 .objective.new .label > span:first-child {
   color: var(--accent);
+}
+.original {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.original span {
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+.original p {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+button.link.small {
+  margin-left: auto;
+  padding: 0 2px;
+  font-size: 0.82rem;
+  font-weight: 500;
 }
 .note {
   color: var(--muted);

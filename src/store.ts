@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Part } from './i18n'
 
 export interface AAnswer {
+  lang?: string
   importance?: number
   relevance?: number
   raise?: 'yes' | 'no'
@@ -9,6 +10,7 @@ export interface AAnswer {
   comment?: string
 }
 export interface BAnswer {
+  lang?: string
   answer?: 0 | 1
   comment?: string
 }
@@ -80,6 +82,22 @@ export function useActiveSeconds(onSecond: () => void) {
       events.forEach((e) => window.removeEventListener(e, touch, { capture: true }))
     }
   }, [])
+}
+
+/** A yes/no preference kept in localStorage. */
+export function useFlag(name: string, initial = false) {
+  const [on, setOn] = useState(() => {
+    const saved = localStorage.getItem(`bystander:${name}`)
+    return saved == null ? initial : saved === '1'
+  })
+  const set = useCallback(
+    (v: boolean) => {
+      localStorage.setItem(`bystander:${name}`, v ? '1' : '0')
+      setOn(v)
+    },
+    [name],
+  )
+  return [on, set] as const
 }
 
 export const total = (seconds: Record<string, number>) => Object.values(seconds).reduce((a, b) => a + b, 0)

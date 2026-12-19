@@ -37,6 +37,33 @@ export function Choice<T extends string | number>(props: {
   )
 }
 
+/** An item text. In Chinese the translation is shown, with the English original beneath it when asked for. */
+export function Bilingual(props: { en: string; zh?: string; lang: Lang; original: boolean; className?: string; label: string }) {
+  const translated = props.lang === 'zh' && !!props.zh
+  return (
+    <>
+      <p className={props.className ?? 'content'} lang={translated ? 'zh-CN' : 'en'}>
+        {translated ? props.zh : props.en}
+      </p>
+      {translated && props.original && (
+        <div className="original" lang="en">
+          <span>{props.label}</span>
+          <p>{props.en}</p>
+        </div>
+      )}
+    </>
+  )
+}
+
+export function OriginalToggle({ t, lang, on, set }: { t: Strings; lang: Lang; on: boolean; set: (v: boolean) => void }) {
+  if (lang !== 'zh') return null
+  return (
+    <button type="button" className="link small" aria-pressed={on} onClick={() => set(!on)}>
+      {on ? t.orig.hide : t.orig.show}
+    </button>
+  )
+}
+
 export function Instructions({ part, lang }: { part: Part; lang: Lang }) {
   return (
     <div className="instr">

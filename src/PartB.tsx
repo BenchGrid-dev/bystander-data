@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { BItem } from './data'
 import type { Lang, Strings } from './i18n'
-import { bDone, download, total, useActiveSeconds, useSaved } from './store'
+import { bDone, download, total, useActiveSeconds, useFlag, useSaved } from './store'
 import type { BAnswer } from './store'
-import { Choice, Finish, ItemShell } from './ui'
+import { Bilingual, Choice, Finish, ItemShell, OriginalToggle } from './ui'
 
 /** The text with every occurrence of the query marked; the count is reported to the caller. */
 function Marked({ text, query, onCount }: { text: string; query: string; onCount: (n: number) => void }) {
@@ -55,7 +55,9 @@ function FullText({ text, t }: { text: string; t: Strings }) {
 }
 
 export default function PartB({ t, lang, rater, items }: { t: Strings; lang: Lang; rater: string; items: BItem[] }) {
-  const { state, setAnswer, setIndex, tick } = useSaved<BAnswer>('B', rater)
+  const { state, setAnswer: save, setIndex, tick } = useSaved<BAnswer>('B', rater)
+  const setAnswer = (id: string, patch: Partial<BAnswer>) => save(id, 'comment' in patch ? patch : { ...patch, lang })
+  const [original, setOriginal] = useFlag('original')
   const [finishing, setFinishing] = useState(false)
   const index = Math.min(state.index, items.length - 1)
   const item = items[index]
@@ -90,6 +92,7 @@ export default function PartB({ t, lang, rater, items }: { t: Strings; lang: Lan
               part: i.part,
               answer_1_or_0: state.answers[i.id]?.answer ?? null,
               comment: state.answers[i.id]?.comment ?? '',
+              answered_in: state.answers[i.id]?.lang ?? null,
               seconds: state.seconds[i.id] ?? 0,
             })),
           })
@@ -117,13 +120,17 @@ export default function PartB({ t, lang, rater, items }: { t: Strings; lang: Lan
             {item.id} · {first ? t.b.part1 : t.b.part2}
           </span>
         </div>
-        <div className="label">{first ? t.b.problem : t.b.fact}</div>
-        <p className="content issue">{item.prompt}</p>
+        <div className="label">
+          <span>{first ? t.b.problem : t.b.fact}</span>
+          <OriginalToggle t={t} lang={lang} on={original} set={setOriginal} />
+        </div>
+        <Bilingual en={item.prompt} zh={item.promptZh} lang={lang} original={original} label={t.orig.label} className="content issue" />
       </div>
 
       <div className="card">
         <div className="label">
           <span>{t.b.excerpt}</span>
+          {lang === 'zh' && <span className="tag">{t.b.untranslated}</span>}
           <span className="tag">{t.b.textType[item.textType]}</span>
           <span className="tag">
             {item.words} {t.b.words}

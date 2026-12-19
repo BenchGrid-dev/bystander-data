@@ -7,11 +7,14 @@ export interface AItem {
   today: string
   objective: string
   issue: string
+  objectiveZh?: string
+  issueZh?: string
 }
 export interface BItem {
   id: string
   part: number
   prompt: string
+  promptZh?: string
   textType: string
   words: number
   excerpt: string
