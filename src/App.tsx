@@ -169,8 +169,8 @@ export default function App() {
           </div>
         )}
 
-        {screen === 'items' && bundle && part === 'A' && <PartA key={who} t={t} lang={lang} rater={who} items={bundle.partA} />}
-        {screen === 'items' && bundle && part === 'B' && <PartB key={who} t={t} lang={lang} rater={who} items={bundle.partB} />}
+        {screen === 'items' && bundle && part === 'A' && <PartA key={who} t={t} lang={lang} rater={who} items={bundle.partA} materials={bundle.materials} />}
+        {screen === 'items' && bundle && part === 'B' && <PartB key={who} t={t} lang={lang} rater={who} items={bundle.partB} materials={bundle.materials} />}
       </main>
     </div>
   )

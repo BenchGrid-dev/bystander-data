@@ -23,6 +23,7 @@ export interface BItem {
   text: string
 }
 export interface Bundle {
+  materials?: string
   partA: AItem[]
   partB: BItem[]
 }

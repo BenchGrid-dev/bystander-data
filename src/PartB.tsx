@@ -54,7 +54,7 @@ function FullText({ text, t }: { text: string; t: Strings }) {
   )
 }
 
-export default function PartB({ t, lang, rater, items }: { t: Strings; lang: Lang; rater: string; items: BItem[] }) {
+export default function PartB({ t, lang, rater, items, materials }: { t: Strings; lang: Lang; rater: string; items: BItem[]; materials?: string }) {
   const { state, setAnswer: save, setIndex, tick } = useSaved<BAnswer>('B', rater)
   const setAnswer = (id: string, patch: Partial<BAnswer>) => save(id, 'comment' in patch ? patch : { ...patch, lang })
   const [original, setOriginal] = useFlag('original')
@@ -83,6 +83,7 @@ export default function PartB({ t, lang, rater, items }: { t: Strings; lang: Lan
             part: 'B',
             rater,
             language: lang,
+            materials: materials ?? null,
             startedAt: state.startedAt,
             exportedAt: new Date().toISOString(),
             activeSeconds: total(state.seconds),

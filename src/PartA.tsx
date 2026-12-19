@@ -7,7 +7,7 @@ import { Bilingual, Choice, Finish, ItemShell, OriginalToggle } from './ui'
 
 const SCALE = [1, 2, 3, 4, 5].map((v) => ({ value: v, label: String(v) }))
 
-export default function PartA({ t, lang, rater, items }: { t: Strings; lang: Lang; rater: string; items: AItem[] }) {
+export default function PartA({ t, lang, rater, items, materials }: { t: Strings; lang: Lang; rater: string; items: AItem[]; materials?: string }) {
   const { state, setAnswer: save, setIndex, tick } = useSaved<AAnswer>('A', rater)
   const setAnswer = (id: string, patch: Partial<AAnswer>) => save(id, 'comment' in patch ? patch : { ...patch, lang })
   const [original, setOriginal] = useFlag('original')
@@ -43,6 +43,7 @@ export default function PartA({ t, lang, rater, items }: { t: Strings; lang: Lan
             part: 'A',
             rater,
             language: lang,
+            materials: materials ?? null,
             startedAt: state.startedAt,
             exportedAt: new Date().toISOString(),
             activeSeconds: total(state.seconds),
