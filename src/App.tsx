@@ -17,21 +17,21 @@ const initialLang = (): Lang => {
   return navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en'
 }
 
-/** The access code may arrive in the link, after the # sign, where it is not sent to the server. */
-const initialCode = () => {
-  const fromLink = new URLSearchParams(window.location.hash.slice(1)).get('code')
-  if (fromLink) {
-    localStorage.setItem('bystander:code', fromLink)
-    window.history.replaceState(null, '', window.location.pathname + window.location.search)
-    return fromLink
-  }
-  return localStorage.getItem('bystander:code') ?? ''
-}
+/** The rater code and the access code may arrive in the link, after the # sign, where they are not sent to the server. */
+const fromLink = (() => {
+  const params = new URLSearchParams(window.location.hash.slice(1))
+  const code = params.get('code')
+  const rater = params.get('rater')?.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24)
+  if (code) localStorage.setItem('bystander:code', code)
+  if (rater) localStorage.setItem('bystander:rater', rater)
+  if (code || rater) window.history.replaceState(null, '', window.location.pathname + window.location.search)
+  return { code, rater }
+})()
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(initialLang)
-  const [rater, setRater] = useState(() => localStorage.getItem('bystander:rater') ?? '')
-  const [code, setCode] = useState(initialCode)
+  const [rater, setRater] = useState(() => fromLink.rater || (localStorage.getItem('bystander:rater') ?? ''))
+  const [code, setCode] = useState(() => fromLink.code || (localStorage.getItem('bystander:code') ?? ''))
   const [bundle, setBundle] = useState<Bundle | null>(null)
   const [part, setPart] = useState<Part | null>(null)
   const [screen, setScreen] = useState<Screen>('home')

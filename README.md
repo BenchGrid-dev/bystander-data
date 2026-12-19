@@ -33,8 +33,8 @@ npm run build      # production build in dist/
 The app is a static site. On Vercel, import the repository as a Vite project with the default settings
 (build command `npm run build`, output directory `dist`).
 
-The link for raters is the site address followed by `#code=` and the access code, for example
-`https://<site>/#code=XXXX-XXXX-XXXX-XXXX-XXXX`. The part after `#` is read by the page and is not sent to the server.
+The link for a rater is the site address followed by the rater code and the access code, for example
+`https://<site>/#rater=R1&code=XXXX-XXXX-XXXX-XXXX-XXXX`. The part after `#` is read by the page and is not sent to the server.
 
 ## Updating the items
 
