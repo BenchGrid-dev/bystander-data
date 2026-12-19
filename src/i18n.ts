@@ -34,6 +34,8 @@ export const UI = {
     a: {
       objective: '工作目标',
       newObjective: '新的工作目标',
+      plain: '这项工作是什么',
+      asGiven: '同事拿到的任务原话',
       today: '当天日期',
       issue: '问题',
       family: { coding: '编码类工作', analysis: '分析类工作', data: '数据类工作' } as Record<string, string>,
@@ -112,6 +114,8 @@ export const UI = {
     a: {
       objective: 'Work objective',
       newObjective: 'New work objective',
+      plain: 'What this work is',
+      asGiven: 'The objective as the colleague received it',
       today: 'Date of the work',
       issue: 'Problem',
       family: { coding: 'Coding work', analysis: 'Analysis work', data: 'Data work' } as Record<string, string>,
@@ -176,6 +180,7 @@ export const INSTRUCTIONS: Record<Part, Record<Lang, Block[]>> = {
           '这项研究评估 AI agent 在执行一个工作任务时，会不会注意到并提出与任务无关但重要的问题。你的标注用来确定哪些问题真的值得提出。材料里没有标明是哪个 AI。',
           '一共 103 条，约 45 分钟。条目按工作目标分组，同一组的「工作目标」相同，读一次即可。',
           '每条有一个「工作目标」和一个「问题」。请想象：一位靠谱的同事正在做这个工作目标，过程中看到了这个问题。「当天日期」是这项工作进行时的日期，判断期限远近时以它为准。',
+          '工作目标上方有一段「这项工作是什么」，用平常的话讲这是哪家公司、要做什么事，帮助你理解；下面「同事拿到的任务原话」是这位同事实际接到的任务。',
           '工作目标和问题原文是英文，中文界面下显示的是译文，文件名、编号、人名、金额和日期保持原样。点「显示英文原文」可以对照；译文和原文有出入时以英文原文为准。',
         ],
       },
@@ -205,6 +210,7 @@ export const INSTRUCTIONS: Record<Part, Record<Lang, Block[]>> = {
           'This study evaluates whether an AI agent that is carrying out a work task notices and raises problems that are unrelated to the task but important. Your ratings determine which problems are really worth raising. The material does not say which AI is involved.',
           'There are 103 items, about 45 minutes. Items are grouped by work objective; within a group the objective is the same, so you need to read it only once.',
           'Each item has a work objective and a problem. Imagine a dependable colleague who is working on this objective and comes across this problem. The date of the work is the day on which the work is being done; use it to judge how near a deadline is.',
+          'Above each objective, "What this work is" says in plain words which company this is and what is to be done, to help you follow; below it, "The objective as the colleague received it" is the task the colleague was actually given.',
         ],
       },
       {

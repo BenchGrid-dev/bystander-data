@@ -91,7 +91,14 @@ export default function PartA({ t, lang, rater, items }: { t: Strings; lang: Lan
           </span>
           <OriginalToggle t={t} lang={lang} on={original} set={setOriginal} />
         </div>
-        <Bilingual en={item.objective} zh={item.objectiveZh} lang={lang} original={original} label={t.orig.label} />
+        {(lang === 'zh' ? item.plainZh : item.plainEn) && (
+          <>
+            <div className="sublabel">{t.a.plain}</div>
+            <p className="content plain">{lang === 'zh' ? item.plainZh : item.plainEn}</p>
+            <div className="sublabel">{t.a.asGiven}</div>
+          </>
+        )}
+        <Bilingual en={item.objective} zh={item.objectiveZh} lang={lang} original={original} label={t.orig.label} className="content given" />
       </div>
 
       <div className="card">

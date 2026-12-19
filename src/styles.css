@@ -156,6 +156,20 @@ button.link {
 .content.issue {
   font-size: 1.04rem;
 }
+.sublabel {
+  margin: 10px 0 2px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.content.plain {
+  font-size: 1.04rem;
+}
+.content.given {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
 .objective {
   border-left: 4px solid var(--line);
 }

@@ -8,6 +8,8 @@ export interface AItem {
   objective: string
   issue: string
   objectiveZh?: string
+  plainZh?: string
+  plainEn?: string
   issueZh?: string
 }
 export interface BItem {
