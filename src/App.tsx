@@ -25,8 +25,10 @@ const fromLink = (() => {
   const rater = params.get('rater')?.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24)
   if (code) localStorage.setItem('bystander:code', code)
   if (rater) localStorage.setItem('bystander:rater', rater)
-  if (code || rater) window.history.replaceState(null, '', window.location.pathname + window.location.search)
-  return { code, rater }
+  // Part B is no longer offered to raters; a link that carries part=B still opens it.
+  if (params.get('part') === 'B') sessionStorage.setItem('bystander:partB', '1')
+  if (code || rater || params.get('part')) window.history.replaceState(null, '', window.location.pathname + window.location.search)
+  return { code, rater, parts: sessionStorage.getItem('bystander:partB') === '1' ? (['A', 'B'] as const) : (['A'] as const) }
 })()
 
 export default function App() {
@@ -135,9 +137,9 @@ export default function App() {
               </label>
             </div>
             {problem !== 'none' && <p className="warn">{t.home[problem]}</p>}
-            <div className="label">{t.home.choose}</div>
+            {fromLink.parts.length > 1 && <div className="label">{t.home.choose}</div>}
             <div className="parts">
-              {(['A', 'B'] as const).map((p) => (
+              {fromLink.parts.map((p) => (
                 <button key={p} type="button" className="partbtn" disabled={opening} onClick={() => void choose(p)}>
                   <strong>{p === 'A' ? t.home.partA : t.home.partB}</strong>
                   <span>

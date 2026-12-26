@@ -10,7 +10,7 @@ export const UI = {
     theme: { light: '浅色', dark: '深色' },
     orig: { show: '显示英文原文', hide: '隐藏英文原文', label: '英文原文' },
     home: {
-      lead: '感谢帮忙。标注分两部分，请按邀请你的人告诉你的那一部分来做。',
+      lead: '感谢帮忙。填好代号和访问码，点下面的按钮，先读说明再开始。',
       rater: '标注者代号',
       raterHint: '邀请你的人给你的代号，例如 R1。不需要填姓名。',
       code: '访问码',
@@ -90,7 +90,7 @@ export const UI = {
     theme: { light: 'Light', dark: 'Dark' },
     orig: { show: 'Show the English original', hide: 'Hide the English original', label: 'English original' },
     home: {
-      lead: 'Thank you for helping. The annotation has two parts; please do the part you were asked to do.',
+      lead: 'Thank you for helping. Enter your rater code and the access code, choose the button below, and read the instructions before you start.',
       rater: 'Rater code',
       raterHint: 'The code you were given, for example R1. Do not enter your name.',
       code: 'Access code',
